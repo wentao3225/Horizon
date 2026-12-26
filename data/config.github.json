@@ -6,12 +6,12 @@
     "api_key_env": "AGNES_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 1,
+    "throttle_sec": 4,
     "languages": [
       "zh"
     ],
-    "analysis_concurrency": 5,
-    "enrichment_concurrency": 5
+    "analysis_concurrency": 2,
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "my-profiles",
@@ -54,7 +54,7 @@
         "url": "https://wechat2rss.xlab.app/feed/1a5aec98e71c707c8ca092bc2c255b9d4bac477d.xml",
         "enabled": true,
         "category": "ai_product",
-        "profile": "auto"
+        "profile": "ai-product"
       },
       {
         "name": "夕小瑶科技说",
@@ -68,7 +68,7 @@
         "url": "https://www.infoq.cn/public/v1/feed",
         "enabled": true,
         "category": "tech_biz",
-        "profile": "auto"
+        "profile": "biz-insight"
       },
       {
         "name": "虎嗅",
@@ -82,7 +82,7 @@
         "url": "https://www.tmtpost.com/rss.xml",
         "enabled": true,
         "category": "tech_biz",
-        "profile": "auto"
+        "profile": "cn-industry"
       }
     ],
     "hackernews": {
@@ -106,7 +106,7 @@
           "enabled": true,
           "fetch_limit": 30,
           "category": "ai_industry",
-          "profile": "auto"
+          "profile": "cn-industry"
         },
         {
           "channel": "openclaw1024",
