@@ -14,137 +14,82 @@
     "enrichment_concurrency": 5
   },
   "processing": {
-    "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "profiles_dir": "my-profiles",
+    "default_profile": "ai-product",
     "profile_settings": {
-      "tech-news": {
+      "ai-product": {
         "threshold": 7.0,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "cn-industry": {
+        "threshold": 6.5,
+        "topic_dedup": true
       },
-      "finance-news": {
+      "biz-insight": {
         "threshold": 7.0,
         "topic_dedup": true
       }
     }
   },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "webhook": {
+    "enabled": false
+  },
+  "wechat": {
+    "enabled": false
+  },
   "sources": {
-    "github": [
+    "rss": [
       {
-        "type": "user_events",
-        "username": "karpathy",
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "ai_product",
+        "profile": "ai-product"
       },
       {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
+        "name": "极客公园",
+        "url": "https://wechat2rss.xlab.app/feed/1a5aec98e71c707c8ca092bc2c255b9d4bac477d.xml",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "ai_product",
+        "profile": "auto"
       },
       {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
+        "name": "夕小瑶科技说",
+        "url": "https://wechat2rss.xlab.app/feed/a1cd365aa14ed7d64cabfc8aa086da40ecaba34d.xml",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "ai_tools",
+        "profile": "ai-product"
       },
       {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
+        "name": "InfoQ中文",
+        "url": "https://www.infoq.cn/public/v1/feed",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "tech_biz",
+        "profile": "auto"
+      },
+      {
+        "name": "虎嗅",
+        "url": "https://rss.huxiu.com/",
+        "enabled": true,
+        "category": "tech_biz",
+        "profile": "auto"
+      },
+      {
+        "name": "钛媒体",
+        "url": "https://www.tmtpost.com/rss.xml",
+        "enabled": true,
+        "category": "tech_biz",
+        "profile": "auto"
       }
     ],
     "hackernews": {
-      "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
+      "enabled": false
     },
-    "rss": [
-      {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
-        "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
-      },
-      {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
-        "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
-        "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "GitHub Trending - Daily",
-        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
-        "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": false,
-        "category": "linux-kernel",
-        "profile": "tech-news"
-      }
-    ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
-      "users": [],
-      "fetch_comments": 10
+      "enabled": false
     },
     "telegram": {
       "enabled": true,
@@ -153,7 +98,29 @@
           "channel": "zaihuapd",
           "enabled": true,
           "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
+          "category": "general",
+          "profile": "auto"
+        },
+        {
+          "channel": "onemillion_ai",
+          "enabled": true,
+          "fetch_limit": 30,
+          "category": "ai_industry",
+          "profile": "auto"
+        },
+        {
+          "channel": "openclaw1024",
+          "enabled": true,
+          "fetch_limit": 30,
+          "category": "ai_tools",
+          "profile": "ai-product"
+        },
+        {
+          "channel": "aigongjuqbj",
+          "enabled": true,
+          "fetch_limit": 15,
+          "category": "ai_tools",
+          "profile": "ai-product"
         }
       ]
     }
@@ -162,51 +129,37 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 12,
+    "group_by": "profile",
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "ai-product",
+      "cn-industry",
+      "biz-insight"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
-  },
-  "webhook": {
-    "enabled": false,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+    "category_groups": {
+      "ai-product": {
+        "name": "AI 新产品与新玩法",
+        "limit": 6,
+        "categories": [
+          "ai-product"
+        ]
+      },
+      "cn-industry": {
+        "name": "国内公司与产业动态",
+        "limit": 4,
+        "categories": [
+          "cn-industry"
+        ]
+      },
+      "biz-insight": {
+        "name": "商业洞察与全球视野",
+        "limit": 2,
+        "categories": [
+          "biz-insight"
+        ]
       }
     },
-    "headers": ""
+    "default_group": "other",
+    "default_group_limit": null
   }
 }
