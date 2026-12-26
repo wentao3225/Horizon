@@ -15,4 +15,8 @@ Evaluate the value of an item for Chinese readers who care about **new AI produc
 - Answer the reader's implicit questions: **What can I do with it now? What problem does it solve better? Is it actually available (公测/上线/付费) and at what cost?**
 - Give high scores to concrete capabilities, real usage workflows, and honest limitations. Do not reward exaggerated headlines ("炸裂", "颠覆", "史诗级") when the underlying content is trivial.
 - Deprioritize pure infrastructure/backend engineering news unless it directly unlocks a concrete, immediately usable application for end users or creators.
+- **Rules for GitHub Trending / open-source repository items**:
+  - Ignore boilerplate at the top of READMEs (language switcher lists, badge texts, donate/sponsor links, screenshot captions) and focus on what the project actually does and its concrete features.
+  - Open-source projects on Trending that are genuinely useful AI applications, AI agents/skills, practical productivity/creator tools, or clever consumer/developer utilities worth trying can score **7-9** (provided their purpose and value are concrete, not just hype).
+  - Score pure low-level libraries/frameworks/runtimes/compilers, niche infrastructure plumbing, crypto tokens, or list/awesome-curriculum repos **3-5**. Do not give high scores to repos with no clear practical use case.
 - Use three to five specific Chinese topic tags.

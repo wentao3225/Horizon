@@ -50,6 +50,13 @@
         "profile": "ai-product"
       },
       {
+        "name": "GitHub Trending 日榜",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "enabled": true,
+        "category": "github_trending",
+        "profile": "ai-product"
+      },
+      {
         "name": "极客公园",
         "url": "https://wechat2rss.xlab.app/feed/1a5aec98e71c707c8ca092bc2c255b9d4bac477d.xml",
         "enabled": true,
